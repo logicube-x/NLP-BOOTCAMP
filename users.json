@@ -8,7 +8,7 @@
             "phone": "9876543210",
             "branch": "Vadodara",
             "account_type": "Savings",
-            "balance": 35000.0,
+            "balance": 32432.0,
             "debit_card_status": "Active",
             "credit_card_status": "Active",
             "transactions": [
@@ -23,6 +23,24 @@
                     "name": "Salman Machchhukwala",
                     "amount": 1000.0,
                     "remarks": "checking"
+                },
+                {
+                    "type": "Debit",
+                    "name": "Salman Machchhukwala",
+                    "amount": 1234.0,
+                    "remarks": "checking"
+                },
+                {
+                    "type": "Debit",
+                    "name": "Salman Machchhukwala",
+                    "amount": 1234.0,
+                    "remarks": "checking"
+                },
+                {
+                    "type": "Debit",
+                    "name": "Salman Machchhukwala",
+                    "amount": 100.0,
+                    "remarks": "temp"
                 }
             ]
         },
@@ -34,7 +52,7 @@
             "phone": "9876501234",
             "branch": "Ahmedabad",
             "account_type": "Current",
-            "balance": 8467000.0,
+            "balance": 8469568.0,
             "debit_card_status": "Active",
             "credit_card_status": "Active",
             "transactions": [
@@ -49,6 +67,24 @@
                     "name": "Arsh Mansuri",
                     "amount": 1000.0,
                     "remarks": "checking"
+                },
+                {
+                    "type": "Credit",
+                    "name": "Arsh Mansuri",
+                    "amount": 1234.0,
+                    "remarks": "checking"
+                },
+                {
+                    "type": "Credit",
+                    "name": "Arsh Mansuri",
+                    "amount": 1234.0,
+                    "remarks": "checking"
+                },
+                {
+                    "type": "Credit",
+                    "name": "Arsh Mansuri",
+                    "amount": 100.0,
+                    "remarks": "temp"
                 }
             ]
         },
