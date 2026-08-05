@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>NeoBank</h2>
+
+        <button onclick="window.location='/'">
+            Logout
+        </button>
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome-card">
+            <h1>Welcome {{ user.name }}</h1>
+            <p>Your account overview</p>
+        </div>
+
+        <!-- User Details -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Account Number</h3>
+                <p>{{ user.account }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Balance</h3>
+                <p>₹ {{ user.balance }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Account Type</h3>
+                <p>{{ user.account_type }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Email</h3>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Phone</h3>
+                <p>{{ user.phone }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Branch</h3>
+                <p>{{ user.branch }}</p>
+            </div>
+
+        </div>
+
+        <!-- Quick Services -->
+
+        <h2 style="margin:40px 0 20px;color:#0b3d91;">
+            Quick Services
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>💸 Transfer Money</h3>
+                <p>Send money instantly</p>
+            </div>
+
+            <div class="card">
+                <h3>📜 Transactions</h3>
+                <p>View transaction history</p>
+            </div>
+
+            <a href="/assistant" class="card service-card">
+                <h3>🤖 AI Assistant</h3>
+                <p>Chat with NeoBank AI</p>
+            </a>
+
+            <div class="card">
+                <h3>💳 Cards & Loans</h3>
+                <p>Manage banking services</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

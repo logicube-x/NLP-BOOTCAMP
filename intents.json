@@ -1,0 +1,89 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "is anyone there", "hey there", "namaste"],
+      "responses": ["Hello! I'm NeoBank Assist, your virtual banking helper. How can I help you today?", "Hi there! Ask me anything about your account, cards, or loans."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["bye", "goodbye", "see you later", "close chat", "that's all", "thanks bye"],
+      "responses": ["Goodbye! Have a great day and thank you for banking with us.", "Take care! Reach out anytime you need banking help."]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["thanks", "thank you", "that helped", "great, thanks", "appreciate it"],
+      "responses": ["You're most welcome! Anything else I can help with?", "Glad I could help! Let me know if you have another question."]
+    },
+    {
+      "tag": "atm_pin_reset",
+      "patterns": ["how do i reset my atm pin", "forgot my atm pin", "change atm pin", "reset debit card pin", "i lost my pin", "pin reset process"],
+      "responses": ["You can reset your ATM PIN in 3 ways: 1) Visit any of our ATMs and select 'PIN Change' under Other Services, 2) Use Net Banking under Card Services > Set/Reset PIN, or 3) Use our Mobile App under Cards > Manage PIN. You'll need your registered mobile number for OTP verification."]
+    },
+    {
+      "tag": "minimum_balance",
+      "patterns": ["what is minimum balance", "minimum balance required", "how much balance should i maintain", "avg balance requirement", "mab requirement"],
+      "responses": ["The minimum average balance (MAB) depends on your account type: Regular Savings Account requires ₹2,000-10,000 (varies by branch location - urban/semi-urban/rural), Zero Balance/BSBDA accounts require ₹0, and Premium accounts typically require ₹25,000+. Check your passbook or Net Banking for your specific account's requirement."]
+    },
+    {
+      "tag": "block_debit_card",
+      "patterns": ["how to block debit card", "block my card", "my card is lost", "card stolen", "deactivate debit card", "freeze my card"],
+      "responses": ["To block your debit card immediately: 1) Call our 24x7 helpline, 2) Use the Mobile App > Cards > Block Card (instant), or 3) SMS 'BLOCK <last 4 digits>' to our banking number. Your card gets blocked instantly and a replacement can be requested the same way."]
+    },
+    {
+      "tag": "apply_loan",
+      "patterns": ["how to apply for loan", "loan application process", "i want a personal loan", "home loan apply", "how do i get a loan"],
+      "responses": ["You can apply for a loan in 3 steps: 1) Check eligibility via Net Banking/App > Loans > Check Eligibility, 2) Fill the online application with income & KYC details, 3) Upload documents (ID proof, address proof, income proof, bank statements). Approval usually takes 24-72 hours for personal loans, and 5-7 days for home loans."]
+    },
+    {
+      "tag": "check_balance",
+      "patterns": ["how to check my balance", "account balance", "what is my balance", "balance enquiry", "check balance online"],
+      "responses": ["You can check your balance via: Mobile App (instant, no login needed with Quick Balance), Net Banking Dashboard, Missed Call Banking (call our toll-free balance enquiry number), or SMS Banking (send 'BAL' to our number)."]
+    },
+    {
+      "tag": "account_opening",
+      "patterns": ["how to open a new account", "open savings account", "new account process", "account opening documents"],
+      "responses": ["Opening an account is simple: 1) Apply online via our website/app with your Aadhaar & PAN, 2) Complete Video KYC (takes 5 minutes), 3) Fund your account, and you're done! Physical branch visit is optional if you complete e-KYC."]
+    },
+    {
+      "tag": "ifsc_code",
+      "patterns": ["what is my ifsc code", "find ifsc code", "branch ifsc"],
+      "responses": ["Your IFSC code is printed on your chequebook and passbook's first page. You can also find it via Net Banking > Account Details, or by searching your branch name on the RBI IFSC lookup tool."]
+    },
+    {
+      "tag": "net_banking",
+      "patterns": ["how to register net banking", "activate internet banking", "net banking login issue", "forgot net banking password"],
+      "responses": ["To activate Net Banking: visit our website > New User Registration > enter your account number, registered mobile, and debit card details for OTP verification, then set your login & transaction passwords. Forgot password? Use the 'Forgot Password' link with OTP verification to reset instantly."]
+    },
+    {
+      "tag": "credit_card",
+      "patterns": ["how to apply for credit card", "credit card eligibility", "credit card limit increase", "credit card bill payment"],
+      "responses": ["You can apply for a credit card via Net Banking/App > Cards > Apply for Credit Card, based on your income and credit score (CIBIL). For a limit increase, use Cards > Manage Limit and submit updated income proof. Bill payments can be auto-debited or paid manually via Net Banking > Pay Bills."]
+    },
+    {
+      "tag": "fixed_deposit",
+      "patterns": ["how to open fixed deposit", "fd interest rate", "fd premature withdrawal"],
+      "responses": ["You can open a Fixed Deposit instantly via Net Banking/App > Deposits > Open FD, choosing your tenure and amount. Interest rates vary by tenure (typically 6.5%-7.5% p.a., higher for senior citizens). Premature withdrawal is allowed with a small penalty (usually 0.5-1% reduction in rate)."]
+    },
+    {
+      "tag": "interest_rates",
+      "patterns": ["current interest rate", "savings account interest rate", "loan interest rate"],
+      "responses": ["Interest rates vary: Savings Account earns 3-4% p.a., Fixed Deposits earn 6.5-7.5% p.a. depending on tenure, and Loan rates start from 8.5% p.a. for home loans and 10.5% for personal loans, subject to your credit profile. Exact rates are shown live in the app before you confirm any transaction."]
+    },
+    {
+      "tag": "branch_locator",
+      "patterns": ["find nearest branch", "branch near me", "atm near me", "locate branch"],
+      "responses": ["Use our Branch/ATM Locator on the website or app - just enable location access or enter your PIN code to see the nearest branches and ATMs with their working hours and services offered."]
+    },
+    {
+      "tag": "working_hours",
+      "patterns": ["bank working hours", "branch timing", "what time does the bank open"],
+      "responses": ["Most branches operate Monday-Friday 9:30 AM to 4:00 PM, and Saturday 9:30 AM to 1:00 PM (2nd & 4th Saturdays closed). Net Banking, the Mobile App, and ATMs are available 24x7."]
+    },
+    {
+      "tag": "complaint",
+      "patterns": ["how to file a complaint", "raise a dispute", "unauthorized transaction", "report fraud", "wrong debit from my account"],
+      "responses": ["For unauthorized transactions or fraud, please act fast: 1) Block your card/account access immediately via app or helpline, 2) Raise a dispute via Net Banking > Service Requests > Report Transaction, or call our 24x7 fraud helpline. Zero-liability protection usually applies if reported within 3 working days."]
+    }
+  ]
+}
