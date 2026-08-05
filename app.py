@@ -1,5 +1,5 @@
 import json
-from flask import Flask, render_template, request, jsonify, session
+from flask import Flask, render_template, request, jsonify, session, redirect
 from chatbot import BankingChatbot
 
 app = Flask(__name__)
@@ -26,7 +26,6 @@ def login():
 
         if user["account"] == account and user["password"] == password:
 
-            # Save logged-in user
             session["user"] = user
 
             return render_template(
@@ -37,60 +36,231 @@ def login():
     return "Invalid Account Number or Password"
 
 
+@app.route("/dashboard")
+def dashboard():
+
+    if "user" not in session:
+        return redirect("/")
+
+    return render_template(
+        "dashboard.html",
+        user=session["user"]
+    )
+
+
 @app.route("/assistant")
 def assistant():
+
+    if "user" not in session:
+        return redirect("/")
+
     return render_template("index.html")
+
+
+@app.route("/transfer")
+def transfer():
+
+    if "user" not in session:
+        return redirect("/")
+
+    return render_template(
+        "transfer.html",
+        user=session["user"]
+    )
+
+
+@app.route("/transactions")
+def transactions():
+
+    if "user" not in session:
+        return redirect("/")
+
+    return render_template(
+        "transactions.html",
+        user=session["user"]
+    )
+
+
+@app.route("/cards")
+def cards():
+
+    if "user" not in session:
+        return redirect("/")
+
+    return render_template(
+        "cards_loans.html",
+        user=session["user"]
+    )
+
+
+@app.route("/toggle_card", methods=["POST"])
+def toggle_card():
+
+    if "user" not in session:
+        return redirect("/")
+
+    card_type = request.form["card"]
+
+    with open("users.json", "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+
+        if user["account"] == session["user"]["account"]:
+
+            if "cards" not in user:
+
+                user["cards"] = {
+                    "debit": "Active",
+                    "credit": "Active"
+                }
+
+            if user["cards"][card_type] == "Active":
+                user["cards"][card_type] = "Blocked"
+            else:
+                user["cards"][card_type] = "Active"
+
+            session["user"] = user
+            break
+
+    with open("users.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+    return redirect("/cards")
+
+
+@app.route("/apply_loan", methods=["POST"])
+def apply_loan():
+
+    if "user" not in session:
+        return redirect("/")
+
+    loan = request.form["loan"]
+
+    with open("users.json", "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+
+        if user["account"] == session["user"]["account"]:
+
+            if "loan_requests" not in user:
+                user["loan_requests"] = []
+
+            user["loan_requests"].append({
+                "loan": loan,
+                "status": "Pending"
+            })
+
+            session["user"] = user
+            break
+
+    with open("users.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+    return redirect("/cards")
+
+
+@app.route("/get_receiver/<account>")
+def get_receiver(account):
+
+    with open("users.json", "r") as file:
+        data = json.load(file)
+
+    for user in data["users"]:
+
+        if user["account"] == account:
+
+            return jsonify({
+                "found": True,
+                "name": user["name"]
+            })
+
+    return jsonify({
+        "found": False
+    })
+
+
+@app.route("/transfer_money", methods=["POST"])
+def transfer_money():
+
+    if "user" not in session:
+        return redirect("/")
+
+    receiver_account = request.form["receiver"]
+    amount = float(request.form["amount"])
+    remarks = request.form.get("remarks", "")
+
+    with open("users.json", "r") as file:
+        data = json.load(file)
+
+    sender = None
+    receiver = None
+
+    for user in data["users"]:
+
+        if "transactions" not in user:
+            user["transactions"] = []
+
+        if user["account"] == session["user"]["account"]:
+            sender = user
+
+        if user["account"] == receiver_account:
+            receiver = user
+
+    if receiver is None:
+        return "Receiver account not found."
+
+    if sender["account"] == receiver["account"]:
+        return "You cannot transfer money to your own account."
+
+    if amount <= 0:
+        return "Invalid amount."
+
+    if sender["balance"] < amount:
+        return "Insufficient Balance."
+
+    sender["balance"] -= amount
+    receiver["balance"] += amount
+
+    sender["transactions"].append({
+        "type": "Debit",
+        "name": receiver["name"],
+        "amount": amount,
+        "remarks": remarks
+    })
+
+    receiver["transactions"].append({
+        "type": "Credit",
+        "name": sender["name"],
+        "amount": amount,
+        "remarks": remarks
+    })
+
+    with open("users.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+    session["user"] = sender
+
+    return render_template(
+        "dashboard.html",
+        user=sender
+    )
 
 
 @app.route("/chat", methods=["POST"])
 def chat():
 
     data = request.get_json(force=True)
-    user_message = data.get("message", "").lower()
+    user_message = data.get("message", "")
 
-    user = session.get("user")
+    result = bot.get_response(
+    user_message,
+    session.get("user")
+)
 
-    if user:
-
-        if "balance" in user_message:
-            return jsonify({
-                "response": f"Your current account balance is ₹{user['balance']}.",
-                "intent": "balance",
-                "confidence": 1.0
-            })
-
-        elif "email" in user_message:
-            return jsonify({
-                "response": f"Your registered email is {user['email']}.",
-                "intent": "email",
-                "confidence": 1.0
-            })
-
-        elif "phone" in user_message:
-            return jsonify({
-                "response": f"Your registered phone number is {user['phone']}.",
-                "intent": "phone",
-                "confidence": 1.0
-            })
-
-        elif "branch" in user_message:
-            return jsonify({
-                "response": f"Your home branch is {user['branch']}.",
-                "intent": "branch",
-                "confidence": 1.0
-            })
-
-        elif "account" in user_message:
-            return jsonify({
-                "response": f"Your account number is {user['account']}.",
-                "intent": "account",
-                "confidence": 1.0
-            })
-
-   
-    result = bot.get_response(user_message)
     return jsonify(result)
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=8000)

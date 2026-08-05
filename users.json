@@ -1,104 +1,160 @@
 {
-  "users": [
-    {
-      "account": "1001",
-      "password": "1234",
-      "name": "Arsh Mansuri",
-      "email": "arsh@gmail.com",
-      "phone": "9876543210",
-      "branch": "Vadodara",
-      "account_type": "Savings",
-      "balance": 52000
-    },
-    {
-      "account": "1002",
-      "password": "5678",
-      "name": "Rahul Patel",
-      "email": "rahul@gmail.com",
-      "phone": "9876501234",
-      "branch": "Ahmedabad",
-      "account_type": "Current",
-      "balance": 84500
-    },
-    {
-  "account": "1003",
-  "password": "3456",
-  "name": "Priya Shah",
-  "balance": 34200,
-  "account_type": "Current",
-  "email": "priya.shah@gmail.com",
-  "phone": "9876500003",
-  "branch": "Surat"
-},
-{
-  "account": "1004",
-  "password": "4567",
-  "name": "Aman Verma",
-  "balance": 91200,
-  "account_type": "Savings",
-  "email": "aman.verma@gmail.com",
-  "phone": "9876500004",
-  "branch": "Rajkot"
-},
-{
-  "account": "1005",
-  "password": "5678",
-  "name": "Neha Joshi",
-  "balance": 15800,
-  "account_type": "Savings",
-  "email": "neha.joshi@gmail.com",
-  "phone": "9876500005",
-  "branch": "Bharuch"
-},
-{
-  "account": "1006",
-  "password": "6789",
-  "name": "Karan Mehta",
-  "balance": 67900,
-  "account_type": "Current",
-  "email": "karan.mehta@gmail.com",
-  "phone": "9876500006",
-  "branch": "Anand"
-},
-{
-  "account": "1007",
-  "password": "7890",
-  "name": "Riya Desai",
-  "balance": 43600,
-  "account_type": "Savings",
-  "email": "riya.desai@gmail.com",
-  "phone": "9876500007",
-  "branch": "Gandhinagar"
-},
-{
-  "account": "1008",
-  "password": "8901",
-  "name": "Mohit Singh",
-  "balance": 88300,
-  "account_type": "Current",
-  "email": "mohit.singh@gmail.com",
-  "phone": "9876500008",
-  "branch": "Jamnagar"
-},
-{
-  "account": "1009",
-  "password": "9012",
-  "name": "Sneha Patel",
-  "balance": 29700,
-  "account_type": "Savings",
-  "email": "sneha.patel@gmail.com",
-  "phone": "9876500009",
-  "branch": "Bhavnagar"
-},
-{
-  "account": "1010",
-  "password": "1010",
-  "name": "Vivek Sharma",
-  "balance": 125000,
-  "account_type": "Current",
-  "email": "vivek.sharma@gmail.com",
-  "phone": "9876500010",
-  "branch": "Vapi"
-}
-  ]
+    "users": [
+        {
+            "account": "1001",
+            "password": "1234",
+            "name": "Arsh Mansuri",
+            "email": "arsh@gmail.com",
+            "phone": "9876543210",
+            "branch": "Vadodara",
+            "account_type": "Savings",
+            "balance": 35000.0,
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": [
+                {
+                    "type": "Debit",
+                    "name": "Salman Machchhukwala",
+                    "amount": 1000.0,
+                    "remarks": "temp"
+                },
+                {
+                    "type": "Debit",
+                    "name": "Salman Machchhukwala",
+                    "amount": 1000.0,
+                    "remarks": "checking"
+                }
+            ]
+        },
+        {
+            "account": "1002",
+            "password": "5678",
+            "name": "Salman Machchhukwala",
+            "email": "salman@gmail.com",
+            "phone": "9876501234",
+            "branch": "Ahmedabad",
+            "account_type": "Current",
+            "balance": 8467000.0,
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": [
+                {
+                    "type": "Credit",
+                    "name": "Arsh Mansuri",
+                    "amount": 1000.0,
+                    "remarks": "temp"
+                },
+                {
+                    "type": "Credit",
+                    "name": "Arsh Mansuri",
+                    "amount": 1000.0,
+                    "remarks": "checking"
+                }
+            ]
+        },
+        {
+            "account": "1003",
+            "password": "3456",
+            "name": "Priya Shah",
+            "balance": 34200,
+            "account_type": "Current",
+            "email": "priya.shah@gmail.com",
+            "phone": "9876500003",
+            "branch": "Surat",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1004",
+            "password": "4567",
+            "name": "Aman Verma",
+            "balance": 91200,
+            "account_type": "Savings",
+            "email": "aman.verma@gmail.com",
+            "phone": "9876500004",
+            "branch": "Rajkot",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1005",
+            "password": "5678",
+            "name": "Neha Joshi",
+            "balance": 15800,
+            "account_type": "Savings",
+            "email": "neha.joshi@gmail.com",
+            "phone": "9876500005",
+            "branch": "Bharuch",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1006",
+            "password": "6789",
+            "name": "Karan Mehta",
+            "balance": 67900,
+            "account_type": "Current",
+            "email": "karan.mehta@gmail.com",
+            "phone": "9876500006",
+            "branch": "Anand",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1007",
+            "password": "7890",
+            "name": "Riya Desai",
+            "balance": 43600,
+            "account_type": "Savings",
+            "email": "riya.desai@gmail.com",
+            "phone": "9876500007",
+            "branch": "Gandhinagar",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1008",
+            "password": "8901",
+            "name": "Mohit Singh",
+            "balance": 88300,
+            "account_type": "Current",
+            "email": "mohit.singh@gmail.com",
+            "phone": "9876500008",
+            "branch": "Jamnagar",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1009",
+            "password": "9012",
+            "name": "Sneha Patel",
+            "balance": 29700,
+            "account_type": "Savings",
+            "email": "sneha.patel@gmail.com",
+            "phone": "9876500009",
+            "branch": "Bhavnagar",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        },
+        {
+            "account": "1010",
+            "password": "1010",
+            "name": "Vivek Sharma",
+            "balance": 125000,
+            "account_type": "Current",
+            "email": "vivek.sharma@gmail.com",
+            "phone": "9876500010",
+            "branch": "Vapi",
+            "debit_card_status": "Active",
+            "credit_card_status": "Active",
+            "transactions": []
+        }
+    ]
 }

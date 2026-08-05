@@ -13,11 +13,9 @@ nav{
     height:70px;
     background:#0b3d91;
     color:white;
-
     display:flex;
     justify-content:space-between;
     align-items:center;
-
     padding:0 50px;
 }
 
@@ -75,6 +73,7 @@ nav button:hover{
 
 .card:hover{
     transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
 }
 
 .card h3{
@@ -92,8 +91,8 @@ nav button:hover{
     text-decoration:none;
     color:inherit;
     display:block;
-    transition:.3s;
     cursor:pointer;
+    transition:.3s;
 }
 
 .service-card:hover{

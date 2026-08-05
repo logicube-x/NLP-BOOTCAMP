@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards & Loans</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='cards.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💳 Cards & Loans</h1>
+        <p class="subtitle">Manage your cards and explore loan services</p>
+
+        <h2>My Cards</h2>
+
+        <div class="grid">
+
+            <div class="bank-card debit">
+
+                <h3>NeoBank Debit Card</h3>
+
+                <p class="number">**** **** **** 1001</p>
+
+                <div class="bottom">
+                    <span>{{ user.name }}</span>
+                    <span>12/29</span>
+                </div>
+
+                <p>
+                    Status :
+                    {% if user.debit_card_status == "Active" %}
+                    🟢 Active
+                    {% else %}
+                    🔴 Frozen
+                    {% endif %}
+                </p>
+
+                <form action="/toggle_debit_card" method="POST">
+
+                    <button type="submit">
+
+                        {% if user.debit_card_status == "Active" %}
+                        Freeze Card
+                        {% else %}
+                        Unfreeze Card
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="bank-card credit">
+
+                <h3>NeoBank Credit Card</h3>
+
+                <p class="number">**** **** **** 5678</p>
+
+                <div class="bottom">
+                    <span>{{ user.name }}</span>
+                    <span>09/30</span>
+                </div>
+
+                <p>
+                    Status :
+                    {% if user.credit_card_status == "Active" %}
+                    🟢 Active
+                    {% else %}
+                    🔴 Frozen
+                    {% endif %}
+                </p>
+
+                <form action="/toggle_credit_card" method="POST">
+
+                    <button type="submit">
+
+                        {% if user.credit_card_status == "Active" %}
+                        Freeze Card
+                        {% else %}
+                        Unfreeze Card
+                        {% endif %}
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <h2>Available Loans</h2>
+
+        <div class="loan-grid">
+
+            <div class="loan-card">
+                <h3>🏠 Home Loan</h3>
+                <p>Up to ₹1 Crore</p>
+                <button>Apply</button>
+            </div>
+
+            <div class="loan-card">
+                <h3>🚗 Car Loan</h3>
+                <p>Up to ₹20 Lakhs</p>
+                <button>Apply</button>
+            </div>
+
+            <div class="loan-card">
+                <h3>🎓 Education Loan</h3>
+                <p>Up to ₹25 Lakhs</p>
+                <button>Apply</button>
+            </div>
+
+            <div class="loan-card">
+                <h3>💼 Personal Loan</h3>
+                <p>Up to ₹15 Lakhs</p>
+                <button>Apply</button>
+            </div>
+
+        </div>
+
+        <br><br>
+
+        <button class="back" onclick="window.location='/dashboard'">
+            ← Back to Dashboard
+        </button>
+
+    </div>
+
+</body>
+
+</html>

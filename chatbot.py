@@ -63,8 +63,78 @@ class BankingChatbot:
 
     # ---------- Main entry point ----------
 
-    def get_response(self, user_message):
+    def get_response(self, user_message, user=None):
         cleaned = self._clean(user_message)
+
+        if user:
+
+            if "balance" in cleaned:
+             return {
+                "response": f"Your current account balance is ₹{user['balance']:.2f}.",
+                "intent": "balance",
+                "confidence": 1.0
+            }
+
+        if "account number" in cleaned:
+            return {
+                "response": f"Your account number is {user['account']}.",
+                "intent": "account_number",
+                "confidence": 1.0
+            }
+
+        if "email" in cleaned:
+            return {
+                "response": f"Your registered email is {user['email']}.",
+                "intent": "email",
+                "confidence": 1.0
+            }
+
+        if "phone" in cleaned or "mobile" in cleaned:
+            return {
+                "response": f"Your registered phone number is {user['phone']}.",
+                "intent": "phone",
+                "confidence": 1.0
+            }
+
+        if "branch" in cleaned:
+
+
+
+            return {
+                "response": f"Your home branch is {user['branch']}.",
+                "intent": "branch",
+                "confidence": 1.0
+            }
+
+                # -----------------------------
+        # Transaction Intelligence
+        # -----------------------------
+
+        transactions = user.get("transactions", [])
+
+        if ("last transaction" in cleaned or
+            "recent transaction" in cleaned):
+
+            if not transactions:
+                return {
+                    "response": "You have no transactions yet.",
+                    "intent": "transactions",
+                    "confidence": 1.0
+                }
+
+            tx = transactions[-1]
+
+            return {
+                "response": (
+                    f"Your last transaction was a {tx['type']} of "
+                    f"₹{tx['amount']:.2f} with {tx['name']}. "
+                    f"Remarks: {tx['remarks']}"
+                ),
+                "intent": "last_transaction",
+                "confidence": 1.0
+            }
+            
+
         if not cleaned:
             return {
                 "response": "Could you please type your banking question?",

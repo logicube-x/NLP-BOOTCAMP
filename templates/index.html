@@ -1,78 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NeoBank Assist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoBank Assist</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/style.css">
+
 </head>
+
 <body>
 
-<div class="app">
+  <div class="app">
 
-  <!-- Left ledger panel -->
-  <aside class="ledger">
-    <div class="ledger-brand">
-      <div class="brand-mark">NB</div>
-      <div>
-        <h1>NeoBank Assist</h1>
-        <p class="brand-sub">Automated Query Desk</p>
-      </div>
-    </div>
+    <!-- Left Panel -->
+    <aside class="ledger">
 
-    <div class="ledger-divider"></div>
+      <div class="ledger-brand">
+        <div class="brand-mark">NB</div>
 
-    <p class="ledger-label">Quick Services</p>
-    <ul class="ledger-list" id="quickList">
-      {% for q in samples %}
-      <li class="ledger-item" data-question="{{ q }}">
-        <span class="ledger-num">{{ '%02d' % loop.index }}</span>
-        <span class="ledger-text">{{ q }}</span>
-      </li>
-      {% endfor %}
-    </ul>
-
-    <div class="ledger-footer">
-      <div class="engine-tag">
-        <span class="dot"></span>
-        Engine: TF-IDF + Cosine Similarity
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main chat panel styled as a passbook page -->
-  <main class="passbook">
-    <div class="passbook-header">
-      <div>
-        <p class="eyebrow">Session started</p>
-        <h2 id="sessionTime"></h2>
-      </div>
-      <div class="stamp-legend">
-        <span class="legend-dot verified"></span> High confidence
-        <span class="legend-dot fallback"></span> Needs rephrasing
-      </div>
-    </div>
-
-    <div class="chat-scroll" id="chatScroll">
-      <div class="msg bot">
-        <div class="bubble">
-          Hello! I'm NeoBank Assist. Ask me about PIN resets, balances, loans, cards, or anything else on your mind — or tap a quick service on the left.
+        <div>
+          <h1>NeoBank Assist</h1>
+          <p class="brand-sub">Automated Query Desk</p>
         </div>
       </div>
-    </div>
 
-    <form class="composer" id="composer">
-      <input type="text" id="userInput" placeholder="Type your banking question…" autocomplete="off" />
-      <button type="submit" aria-label="Send">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11L21 3L13 21L11 13L3 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      </button>
-    </form>
-  </main>
+      <div class="ledger-divider"></div>
 
-</div>
+      <p class="ledger-label">Quick Services</p>
 
-<script src="/static/script.js"></script>
+      <ul class="ledger-list" id="quickList">
+
+        <li class="ledger-item" data-question="How can I check my balance?">
+          <span class="ledger-num">01</span>
+          <span class="ledger-text">Check Balance</span>
+        </li>
+
+        <li class="ledger-item" data-question="How do I reset my ATM PIN?">
+          <span class="ledger-num">02</span>
+          <span class="ledger-text">Reset ATM PIN</span>
+        </li>
+
+        <li class="ledger-item" data-question="How can I transfer money?">
+          <span class="ledger-num">03</span>
+          <span class="ledger-text">Transfer Money</span>
+        </li>
+
+        <li class="ledger-item" data-question="How do I block my debit card?">
+          <span class="ledger-num">04</span>
+          <span class="ledger-text">Block Debit Card</span>
+        </li>
+
+        <li class="ledger-item" data-question="How can I apply for a loan?">
+          <span class="ledger-num">05</span>
+          <span class="ledger-text">Loan Information</span>
+        </li>
+
+        <li class="ledger-item" data-question="What is the interest rate?">
+          <span class="ledger-num">06</span>
+          <span class="ledger-text">Interest Rate</span>
+        </li>
+
+      </ul>
+
+      <div class="ledger-footer">
+        <div class="engine-tag">
+          <span class="dot"></span>
+          Engine: TF-IDF + Cosine Similarity
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Chat Section -->
+
+    <main class="passbook">
+
+      <div class="passbook-header">
+
+        <div>
+          <p class="eyebrow">Session started</p>
+          <h2 id="sessionTime"></h2>
+        </div>
+
+        <div class="stamp-legend">
+          <span class="legend-dot verified"></span>
+          High confidence
+
+          <span class="legend-dot fallback"></span>
+          Needs rephrasing
+        </div>
+
+      </div>
+
+      <div class="chat-scroll" id="chatScroll">
+
+        <div class="msg bot">
+          <div class="bubble">
+            Hello! I'm NeoBank Assist. Ask me about PIN resets, balances, loans, cards, or anything else on your mind —
+            or tap a quick service on the left.
+          </div>
+        </div>
+
+      </div>
+
+      <form class="composer" id="composer">
+
+        <input type="text" id="userInput" placeholder="Type your banking question…" autocomplete="off">
+
+        <button type="submit">
+
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M3 11L21 3L13 21L11 13L3 11Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+
 </body>
+
 </html>

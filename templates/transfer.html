@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Money</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='transfer.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>💸 Transfer Money</h1>
+            <p class="subtitle">Transfer funds securely to another account</p>
+
+            <div class="balance-box">
+                <h3>Current Balance</h3>
+                <h2>₹ {{ user.balance }}</h2>
+            </div>
+
+            <form action="/transfer_money" method="POST">
+
+                <label>Receiver Account Number</label>
+                <input type="text" id="receiverAccount" name="receiver" placeholder="Enter Account Number" required>
+
+                <label>Receiver Name</label>
+                <input type="text" id="receiverName" placeholder="Will appear automatically" readonly>
+
+                <label>Amount (₹)</label>
+                <input type="number" name="amount" placeholder="Enter Amount" required>
+
+                <label>Remarks</label>
+                <input type="text" name="remarks" placeholder="Optional">
+
+                <div class="buttons">
+
+                    <button type="button" class="cancel" onclick="window.location='/login'">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="transfer">
+                        Transfer Money
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const accountInput = document.getElementById("receiverAccount");
+        const nameInput = document.getElementById("receiverName");
+
+        accountInput.addEventListener("keyup", async function () {
+
+            const account = accountInput.value.trim();
+
+            if (account.length === 0) {
+                nameInput.value = "";
+                return;
+            }
+
+            const response = await fetch("/get_receiver/" + account);
+
+            const data = await response.json();
+
+            if (data.found) {
+                nameInput.value = data.name;
+            } else {
+                nameInput.value = "❌ Account Not Found";
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

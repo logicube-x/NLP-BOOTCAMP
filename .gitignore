@@ -1,4 +1,25 @@
+# Python
 __pycache__/
+*.py[cod]
 *.pyc
-.DS_Store
+
+# Logs
 server.log
+*.log
+
+# macOS
+.DS_Store
+
+# Virtual Environment
+venv/
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# Pytest
+.pytest_cache/
+
+# Python cache
+.mypy_cache/
